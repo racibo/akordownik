@@ -53,7 +53,7 @@ input,select{width:100%;background:#0d1729;color:var(--text);border:1px solid #3
 <div class="foot">Akordownik · Notacja polsko-niemiecka: H = dźwięk naturalny, B = obniżone H (Ais).</div>
 </main>
 <script>
-const N=['C','Cis','D','Dis','E','F','Fis','G','Gis','A','Ais','H'];
+const N=['C','Cis','D','Dis','E','F','Fis','G','Gis','A','B','H'];\nconst aliases={1:'Cis / Des',3:'Dis / Es',6:'Fis / Ges',8:'Gis / As',10:'B / Ais / Hb'};\nfunction noteDisplay(p){return N[p%12]}
 const roots=document.getElementById('roots'),extEl=document.getElementById('extensions');
 const extensions=[['7','7'],['maj7','maj7'],['6','6'],['add9','add9'],['9','9'],['maj9','maj9'],['m9','m9'],['11','11'],['maj11','maj11'],['13','13'],['b5','b5'],['#5','#5'],['b9','b9'],['#9','#9'],['#11','#11']];
 const semis={'1':0,'b2':1,'2':2,'b3':3,'3':4,'4':5,'b5':6,'5':7,'#5':8,'6':9,'b7':10,'7':11,'b9':13,'9':14,'#9':15,'11':17,'#11':18,'13':21};
@@ -111,8 +111,8 @@ function render(){
  document.getElementById('chordName').textContent=label;
  document.getElementById('chordType').textContent=qualities[quality].label+(chosen.length?' · rozszerzony':'');
  document.getElementById('intervalSummary').textContent=d.ints.map(x=>semis[x]).join(' · ')+' półtonów';
- document.getElementById('notes').innerHTML=d.ints.map(x=>'<div class="note"><strong>'+noteFor(x)+'</strong><small>'+x+' · '+role(x)+'</small></div>').join('');
- document.getElementById('explanation').innerHTML='<b>Jak czytać ten akord?</b><br>'+d.ints.map(x=>'<b>'+noteFor(x)+'</b> to '+role(x).toLowerCase()+' ('+semis[x]+' półtonów od prymy).').join(' ')+'<br><span class="muted">Nazwy dźwięków zapisujemy po polsku/niemiecku: H to naturalne H, a Ais to odpowiednik B (ang. Bb).</span>';
+ document.getElementById('notes').innerHTML=d.ints.map(x=>'<div class="note"><strong>'+noteFor(x)+'</strong><small>'+(aliases[(root+semis[x])%12]||'')+'</small><small>'+x+' · '+role(x)+'</small></div>').join('');
+ document.getElementById('explanation').innerHTML='<b>Jak czytać ten akord?</b><br>'+d.ints.map(x=>'<b>'+noteFor(x)+'</b> to '+role(x).toLowerCase()+' ('+semis[x]+' półtonów od prymy).').join(' ')+'<br><span class="muted">Nazwy dźwięków zapisujemy po polsku/niemiecku: H to naturalne H; B, Ais i Hb oznaczają ten sam dźwięk (ang. Bb).</span>';
  document.getElementById('intervalTable').innerHTML=d.ints.map(x=>'<tr><td>'+x+'</td><td>'+(semis[x])+'</td><td><b>'+noteFor(x)+'</b></td><td>'+role(x)+'</td></tr>').join('');
  renderBoard(d.pcs);renderVoicings(d.pcs);
 }
